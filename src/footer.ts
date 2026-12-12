@@ -4,8 +4,8 @@ document.querySelector<HTMLElement>("#app-footer")!.innerHTML = /*html*/ `
 <div class="container-fluid">
     <div class="row bg-verydark">
         <div class="col-12 py-2 px-4 text-end">
-            Developed with <i class="bi bi-heart-fill text-danger"></i>
-            in Matanzas CU and freely hosted on GitHub Pages.
+            Desarrollado con <i class="bi bi-heart-fill text-danger"></i>
+            en Matanzas 🇨🇺 y hospedado gratuitamente en GitHub Pages.
         </div>
     </div>
     <div class="row p-3">
