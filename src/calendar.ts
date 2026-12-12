@@ -21,6 +21,18 @@ interface CalendarCell {
 	date: Date;
 }
 
+interface EventItem {
+	id: string;
+	day: number;
+}
+
+const EVENT_ITEMS: EventItem[] = [
+	{
+		id: "evento_20270102",
+		day: 2,
+	},
+];
+
 const WEEKDAYS_MON_FIRST = ["L", "M", "M", "J", "V", "S", "D"] as const;
 
 /**
@@ -155,14 +167,22 @@ export function renderCalendar(
 							cell.isCurrentMonth
 								? "is-current-month"
 								: "is-adjacent-month",
-							isSelected ? "badge text-bg-primary" : "",
+							isSelected ? "pe-0" : "",
 						]
 							.filter(Boolean)
 							.join(" ");
 
+						const dayEvent = EVENT_ITEMS.filter(
+							(event) => event.day === cell.day,
+						)[0];
+
 						return `
-                <td data-date="${iso}" class="text-end ${cell.isCurrentMonth ? "" : "text-muted"}">
-                  <span class="${stateClasses}">${cell.day}</span>
+                <td data-date="${iso}" class="text-end ${stateClasses} ${cell.isCurrentMonth ? "" : "text-muted"}">
+				  ${
+						dayEvent
+							? `<a href="/eventos/index.html#${dayEvent.id}" class="btn btn-sm btn-primary">${cell.day}</a>`
+							: cell.day
+					}
                 </td>
               `;
 					})
